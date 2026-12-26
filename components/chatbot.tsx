@@ -3,6 +3,14 @@
 
 import { useState, useRef, useEffect } from 'react'
 
+const WEBHOOK_URL = 'https://webhook.aglabs.api.br/webhook/botagmusic'
+
+// Um identificador por conversa: sem ele o assistente esquece a mensagem anterior.
+const createConversationId = () =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+
 interface Message {
   id: string
   text: string
@@ -24,6 +32,7 @@ export default function Chatbot() {
   const [isLoading, setIsLoading] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const conversationIdRef = useRef<string | null>(null)
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -57,17 +66,11 @@ export default function Chatbot() {
       const controller = new AbortController()
       const timeoutId = setTimeout(() => controller.abort(), 15000)
 
-      console.log('=== CHATBOT DEBUG ===')
-      console.log('Enviando para:', 'https://webhook.agmusic.cloud/webhook/botagmusic')
-      console.log('Método:', 'POST')
-      console.log('Payload:', {
-        message: text.trim(),
-        timestamp: new Date().toISOString(),
-        user_id: 'web_user_' + Date.now(),
-        source: 'website'
-      })
+      if (!conversationIdRef.current) {
+        conversationIdRef.current = createConversationId()
+      }
 
-      const response = await fetch('https://webhook.agmusic.cloud/webhook/botagmusic', {
+      const response = await fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -76,7 +79,8 @@ export default function Chatbot() {
         body: JSON.stringify({
           message: text.trim(),
           timestamp: new Date().toISOString(),
-          user_id: 'web_user_' + Date.now(),
+          user_id: 'web_user',
+          sessionId: conversationIdRef.current,
           source: 'website'
         }),
         signal: controller.signal
@@ -84,22 +88,17 @@ export default function Chatbot() {
 
       clearTimeout(timeoutId)
 
-      console.log('Status da resposta:', response.status, response.statusText)
-      console.log('Headers da resposta:', Object.fromEntries(response.headers.entries()))
-
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`)
       }
 
       const responseText = await response.text()
-      console.log('Resposta recebida:', responseText)
       
       let botResponseText = ''
       
       // Tentar parsear como JSON
       try {
         const data = JSON.parse(responseText)
-        console.log('JSON parseado:', data)
         
         // Extrair mensagem do JSON
         if (typeof data === 'string') {
@@ -118,12 +117,9 @@ export default function Chatbot() {
           botResponseText = firstString as string || JSON.stringify(data)
         }
       } catch (parseError) {
-        console.log('Resposta não é JSON, usando como texto plano')
         // Se não for JSON, usar como texto plano
         botResponseText = responseText.trim()
       }
-      
-      console.log('Texto final do bot:', botResponseText)
       
       // Garantir que temos uma resposta válida
       if (!botResponseText || botResponseText.length === 0) {
