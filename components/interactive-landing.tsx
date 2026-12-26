@@ -377,7 +377,7 @@ export default function InteractiveLanding() {
               </button>
             </div>
             <div className="hero-social">
-              <a href="https://www.instagram.com/antonio0_/" target="_blank" rel="noopener noreferrer" className="social-icon">
+              <a href="https://www.instagram.com/agmusic0_/" target="_blank" rel="noopener noreferrer" className="social-icon">
                 <i className="fab fa-instagram"></i>
               </a>
               <a href="https://www.youtube.com/@AntonioGarcia-xx9sv" target="_blank" rel="noopener noreferrer" className="social-icon">
@@ -488,7 +488,7 @@ export default function InteractiveLanding() {
                 <i className="fab fa-youtube"></i>
                 <span>Visite meu canal no YouTube</span>
               </a>
-              <a href="https://www.instagram.com/antonio0_/" target="_blank" rel="noopener noreferrer" className="portfolio-link">
+              <a href="https://www.instagram.com/agmusic0_/" target="_blank" rel="noopener noreferrer" className="portfolio-link">
                 <i className="fab fa-instagram"></i>
                 <span>Veja mais no Instagram</span>
               </a>
@@ -594,7 +594,7 @@ export default function InteractiveLanding() {
   
 </div>
             <div className="footer-social">
-              <a href="https://www.instagram.com/antonio0_/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.instagram.com/agmusic0_/" target="_blank" rel="noopener noreferrer">
                 <i className="fab fa-instagram"></i>
               </a>
               <a href="https://www.youtube.com/@AntonioGarcia-xx9sv" target="_blank" rel="noopener noreferrer">
