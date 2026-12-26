@@ -5,7 +5,7 @@ Write-Host "=== Teste de Webhook AG Music ===" -ForegroundColor Cyan
 Write-Host ""
 
 # URL do webhook
-$webhookUrl = "https://webhook.agmusic.cloud/webhook/botagmusic"
+$webhookUrl = "https://webhook.aglabs.api.br/webhook/botagmusic"
 
 # Teste 1: Mensagem simples
 Write-Host "Teste 1: Mensagem simples" -ForegroundColor Yellow

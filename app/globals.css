@@ -3851,6 +3851,7 @@ select.form-control {
 
 .message-content p {
   margin: 0;
+  white-space: pre-line;
   line-height: 1.4;
   font-size: 0.95rem;
 }
