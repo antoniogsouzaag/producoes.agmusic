@@ -69,7 +69,7 @@ const jsonLd = {
       telephone: '+5564993049853',
       priceRange: '$$',
       founder: { '@id': `${SITE_URL}/#person` },
-      sameAs: ['https://www.instagram.com/antonio0_/'],
+      sameAs: ['https://www.instagram.com/agmusic0_/'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Serviços de produção musical',
