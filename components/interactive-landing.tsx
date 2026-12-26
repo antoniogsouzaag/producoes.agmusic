@@ -512,7 +512,7 @@ export default function InteractiveLanding() {
                 </div>
                 <div>
                   <h3>Email</h3>
-                  <a href="mailto:suporte@agmusic.cloud">suporte@agmusic.cloud</a>
+                  <a href="mailto:suporte@agmusic.ia.br">suporte@agmusic.ia.br</a>
                 </div>
               </div>
 

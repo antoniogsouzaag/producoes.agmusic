@@ -150,10 +150,19 @@ const GALLERY_IMAGES = [
   },
 ]
 
+const CONTACT_ERROR_MESSAGE = 'Não foi possível enviar agora. Fale com a gente pelo WhatsApp: (64) 99304-9853.'
+
+interface ContactStatus {
+  type: 'success' | 'whatsapp' | 'error'
+  message: string
+  whatsappLink?: string
+}
+
 export default function StudioPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrollY, setScrollY] = useState(0)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [contactStatus, setContactStatus] = useState<ContactStatus | null>(null)
   
   // Estado do modal da galeria
   const [isGalleryOpen, setIsGalleryOpen] = useState(false)
@@ -247,16 +256,12 @@ export default function StudioPage() {
 
   const handleContactFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    const serviceSelect = form.elements.namedItem('service') as HTMLSelectElement
+
     setIsSubmitting(true)
-    
-    const formData = new FormData(e.currentTarget)
-    const data = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      phone: formData.get('phone'),
-      service: formData.get('service'),
-      message: formData.get('message')
-    }
+    setContactStatus(null)
 
     try {
       const response = await fetch('/api/contact', {
@@ -264,18 +269,32 @@ export default function StudioPage() {
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify({
+          nome: formData.get('name'),
+          email: formData.get('email'),
+          telefone: formData.get('phone'),
+          // O nome do serviço, como a pessoa leu na lista
+          servico: serviceSelect.selectedOptions[0]?.text ?? '',
+          mensagem: formData.get('message')
+        })
       })
+      const result = await response.json()
 
-      if (response.ok) {
-        alert('Mensagem enviada com sucesso! Entraremos em contato em breve.')
-        ;(e.target as HTMLFormElement).reset()
+      if (result.success) {
+        setContactStatus({ type: 'success', message: 'Mensagem enviada! Entraremos em contato em breve.' })
+        form.reset()
+      } else if (result.whatsappLink) {
+        setContactStatus({
+          type: 'whatsapp',
+          message: 'Falta um passo: envie pelo WhatsApp. A mensagem já vai preenchida.',
+          whatsappLink: result.whatsappLink
+        })
       } else {
-        throw new Error('Falha no envio')
+        setContactStatus({ type: 'error', message: result.error || CONTACT_ERROR_MESSAGE })
       }
     } catch (error) {
       console.error('Erro ao enviar formulário:', error)
-      alert('Erro ao enviar mensagem. Por favor, tente novamente ou entre em contato pelo WhatsApp.')
+      setContactStatus({ type: 'error', message: CONTACT_ERROR_MESSAGE })
     } finally {
       setIsSubmitting(false)
     }
@@ -597,7 +616,7 @@ export default function StudioPage() {
                   <i className="fas fa-envelope"></i>
                 </div>
                 <div className="contact-details">
-                  <p>suporte@agmusic.cloud</p>
+                  <p>suporte@agmusic.ia.br</p>
                   <span>Email profissional</span>
                 </div>
               </div>
@@ -693,6 +712,17 @@ export default function StudioPage() {
                 >
                   {isSubmitting ? 'Enviando...' : 'Enviar Mensagem'}
                 </button>
+
+                {contactStatus && (
+                  <div className={`contact-status contact-status-${contactStatus.type}`} role="status">
+                    <p>{contactStatus.message}</p>
+                    {contactStatus.whatsappLink && (
+                      <a href={contactStatus.whatsappLink} target="_blank" rel="noopener noreferrer" className="contact-status-link">
+                        <i className="fab fa-whatsapp"></i> Enviar pelo WhatsApp
+                      </a>
+                    )}
+                  </div>
+                )}
               </form>
             </div>
           </div>

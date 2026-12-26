@@ -1,7 +1,7 @@
 
 import StudioPage from '../components/studio-page'
 
-// A raiz é o estúdio: o site é o AG Music, e quem chega em agmusic.cloud está
+// A raiz é o estúdio: o site é o AG Music, e quem chega em agmusic.ia.br está
 // procurando o estúdio, não a biografia do produtor — essa mora em /bio.
 export const metadata = {
   title: 'AG Music | Estúdio de Gravação, Mixagem e Masterização',
