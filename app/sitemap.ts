@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 // O site não tinha sitemap: /sitemap.xml devolvia 404 e o Google descobria as
 // páginas só por link interno.
-const SITE_URL = 'https://agmusic.cloud'
+const SITE_URL = 'https://agmusic.ia.br'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

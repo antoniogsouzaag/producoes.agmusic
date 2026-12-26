@@ -3658,6 +3658,32 @@ select.form-control {
   transform: none;
 }
 
+.contact-status {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--dark-secondary);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 10px;
+  color: var(--text-light);
+}
+
+.contact-status-success {
+  border-left-color: #25d366;
+}
+
+.contact-status-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 10px 18px;
+  background: #25d366;
+  border-radius: 999px;
+  color: #0b1f13;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 /* Chatbot Styles */
 .chatbot-button {
   position: fixed;

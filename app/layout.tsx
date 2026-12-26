@@ -6,7 +6,7 @@ import Chatbot from '../components/chatbot'
 
 const inter = Inter({ subsets: ['latin'] })
 
-const SITE_URL = 'https://agmusic.cloud'
+const SITE_URL = 'https://agmusic.ia.br'
 
 export const metadata = {
   // Sem metadataBase o Next resolve OG e canonical contra localhost em build,

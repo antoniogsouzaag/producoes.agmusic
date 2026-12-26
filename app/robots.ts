@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const SITE_URL = 'https://agmusic.cloud'
+const SITE_URL = 'https://agmusic.ia.br'
 
 // Listados um a um: parte dos motores de resposta só obedece a diretiva
 // quando encontra o próprio nome, e não a regra `*`.
